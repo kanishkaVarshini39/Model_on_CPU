@@ -48,6 +48,7 @@ overhead across the 151k-token vocabulary. Enables thread spinning
 
 ## The latency investigation
 **Final Latency:** 2.64s
+
 **Symptom:** end-to-end responses took ~15 s.
 
 **Method:** the model was loaded directly in `onnxruntime` and instrumented —

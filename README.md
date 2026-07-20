@@ -47,7 +47,7 @@ overhead across the 151k-token vocabulary. Enables thread spinning
 ---
 
 ## The latency investigation
-
+**Final Latency:** 2.64s
 **Symptom:** end-to-end responses took ~15 s.
 
 **Method:** the model was loaded directly in `onnxruntime` and instrumented —
@@ -84,7 +84,7 @@ Patching the same weights to the INT8 compute path proved it:
 | `accuracy_level=0` (original) | 56 ms/token | 18 tok/s | ~28.7 s |
 | **`accuracy_level=4` (INT8)** | **12 ms/token** | **86 tok/s** | **~6.0 s** |
 
-→ **≈4.8× faster decode** for identical weights. A ~15 s answer drops to ~3 s.
+→ **≈4.8× faster decode** for identical weights. A ~15 s answer drops to ~2.64 s.
 
 ### Root cause #2 — the graph was never optimised, only quantized
 
